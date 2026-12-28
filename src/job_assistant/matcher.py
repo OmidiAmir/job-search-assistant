@@ -5,7 +5,7 @@ from typing import Literal
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel, Field
 
-MODEL = "gemini-3.8-flash" #"gemini-3.5-flash-lite"
+MODEL = "gemini-3.5-flash-lite" # "gemini-3.8-flash" 
 
 WEIGHTS = {"core": 3, "asset": 1, "soft": 0}
 POINTS = {"met": 1, "partial": 0.5, "missing": 0}
