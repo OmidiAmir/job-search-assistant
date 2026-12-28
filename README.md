@@ -19,9 +19,24 @@ An LLM-based assistant for job searching. The first version scores how well a CV
 
 ## Setup (Windows)
 ```powershell
-git clone https://github.com/YOUR_USERNAME/job-match-assistant.git
-cd job-match-assistant
+git clone https://github.com/OmidiAmir/job-search-assistant.git
+cd job-search-assistant
 python -m venv .venv
 .venv\Scripts\python -m pip install -e .
 ```
 
+## Run
+1. Create a `.env` file containing `GOOGLE_API_KEY=your_key`.
+2. Put your CV (`.pdf` or `.docx`) and the job description (`job.txt`) in `data/`.
+3. Run:
+```powershell
+.venv\Scripts\python -m job_assistant data\cv.pdf data\job.txt
+```
+
+## Limitations
+- Only text is read. Skill levels shown as circles, bars, or icons are lost.
+- The LLM labels each requirement, and Python calculates the score: core requirements weigh 3, assets weigh 1, and soft skills are not scored. These weights are a design choice.
+- The score is not a hiring probability. Labels can be wrong or vary between runs, so check the evidence.
+
+## Privacy
+`data/` and `.env` are not uploaded to GitHub. The CV and job text are sent to the Gemini API, and Google may use free-tier data to improve its products. Remove personal details first.
