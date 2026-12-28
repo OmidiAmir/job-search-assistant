@@ -6,8 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from job_assistant.cv_reader import read_cv
-from job_assistant.matcher import score_match
-
+from job_assistant.matcher import calculate_score, match_job
 
 def main():
     load_dotenv()
@@ -26,16 +25,20 @@ def main():
     if not job.strip():
         parser.error("The job description file is empty.")
 
-    result = score_match(cv, job)
+    result = match_job(cv, job)
+    score = calculate_score(result.requirements)
 
-    print(f"\nScore: {result.score}/100")
+    if score is None:
+        print("\nScore: not available (no core or asset requirements found)")
+    else:
+        print(f"\nScore: {score}/100")
     print(f"\n{result.summary}")
-    print("\nMatches:")
-    for match in result.matches:
-        print(f"  + {match}")
-    print("\nGaps:")
-    for gap in result.gaps:
-        print(f"  - {gap}")
+
+    for kind in ("core", "asset", "soft"):
+        print(f"\n{kind.upper()}")
+        for r in result.requirements:
+            if r.kind == kind:
+                print(f"  [{r.status}] {r.name}: {r.evidence}")
 
 
 if __name__ == "__main__":
