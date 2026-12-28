@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-search-assistant"
+description = "An LLM-based assistant for job searching, starting with CV-to-job matching."
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pypdf",
+    "python-docx",
+    "langchain-google-genai",
+    "pydantic",
+    "python-dotenv",
+]
