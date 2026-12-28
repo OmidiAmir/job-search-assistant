@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 
 from job_assistant.cv_reader import read_cv
 from job_assistant.matcher import calculate_score, match_job
+from job_assistant.storage import save_job
+
 
 def main():
     load_dotenv()
@@ -39,6 +41,9 @@ def main():
         for r in result.requirements:
             if r.kind == kind:
                 print(f"  [{r.status}] {r.name}: {r.evidence}")
+
+    saved = save_job(job, result.title, result.company, score)
+    print(f"\nSaved as {saved['id']} (status: {saved['status']})")
 
 
 if __name__ == "__main__":

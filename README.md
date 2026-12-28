@@ -40,3 +40,6 @@ python -m venv .venv
 
 ## Privacy
 `data/` and `.env` are not uploaded to GitHub. The CV and job text are sent to the Gemini API, and Google may use free-tier data to improve its products. Remove personal details first.
+
+## Results
+Each scored job is saved in `data/jobs.csv` with its date, title, company, score, and status. Edit the status by hand: `new`, `applied`, `interview`, or `rejected`.
