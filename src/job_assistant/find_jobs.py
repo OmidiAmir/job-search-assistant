@@ -2,14 +2,18 @@
 
 from dotenv import load_dotenv
 
-from job_assistant import config
+from job_assistant.searches import load_searches
 from job_assistant.sources import adzuna
 
 
 def main():
     load_dotenv()
 
-    for text in config.SEARCHES:
+    searches = load_searches()
+    if not searches:
+        print("No searches found. First run: python -m job_assistant.searches <cv file>")
+
+    for text in searches:
         print(f"\n=== {text} ===")
         try:
             jobs = adzuna.search(text)

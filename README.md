@@ -46,8 +46,11 @@ Each scored job is saved in `data/jobs.csv` with its date, title, company, score
 
 ## Find jobs
 1. Add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` to `.env`.
-2. Edit the searches in `src/job_assistant/config.py`.
-3. Run:
+2. Create the searches from your CV, then edit `data/searches.txt` if needed:
+```powershell
+.venv\Scripts\python -m job_assistant.searches data\cv.pdf
+```
+3. Find jobs. Country, location, and age are set in `src/job_assistant/config.py`:
 ```powershell
 .venv\Scripts\python -m job_assistant.find_jobs
 ```
