@@ -11,7 +11,7 @@ An LLM-based assistant for job searching. The first version scores how well a CV
 - [x] Score the match against a job description
 
 **Later**
-- [ ] Save and track jobs
+- [x] Save and track jobs
 - [ ] Find new jobs daily
 - [ ] Telegram notifications
 - [ ] Draft a tailored CV and cover letter
@@ -45,7 +45,7 @@ python -m venv .venv
 Each scored job is saved in `data/jobs.csv` with its date, title, company, score, and status. Edit the status by hand: `new`, `applied`, `interview`, or `rejected`.
 
 ## Find jobs
-1. Add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` to `.env`.
+1. Add `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, and `JSEARCH_API_KEY` to `.env`.
 2. Create the searches from your CV, then edit `data/searches.txt` if needed:
 ```powershell
 .venv\Scripts\python -m job_assistant.searches data\cv.pdf
