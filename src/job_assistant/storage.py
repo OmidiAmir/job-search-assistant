@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 JOBS_FILE = Path("data/jobs.csv")
-FIELDS = ["id", "date", "title", "company", "score", "status"]
+FIELDS = ["id", "date", "title", "company", "score", "status", "source", "url"]
 
 
 def make_id(job_text):
@@ -20,7 +20,7 @@ def load_jobs():
         return {row["id"]: row for row in csv.DictReader(file)}
 
 
-def save_job(job_text, title, company, score):
+def save_job(job_text, title, company, score, source="manual", url=""):
     jobs = load_jobs()
     job_id = make_id(job_text)
 
@@ -34,6 +34,8 @@ def save_job(job_text, title, company, score):
             "company": company,
             "score": score,
             "status": "new",
+            "source": source,
+            "url": url,
         }
 
     with open(JOBS_FILE, "w", newline="", encoding="utf-8-sig") as file:

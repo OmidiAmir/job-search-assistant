@@ -54,3 +54,9 @@ Each scored job is saved in `data/jobs.csv` with its date, title, company, score
 ```powershell
 .venv\Scripts\python -m job_assistant.find_jobs
 ```
+
+## Daily run
+Finds new jobs, removes duplicates, scores those with a full description, and saves them:
+```powershell
+.venv\Scripts\python -m job_assistant.daily data\cv.pdf
+```
