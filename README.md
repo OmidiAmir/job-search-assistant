@@ -43,3 +43,11 @@ python -m venv .venv
 
 ## Results
 Each scored job is saved in `data/jobs.csv` with its date, title, company, score, and status. Edit the status by hand: `new`, `applied`, `interview`, or `rejected`.
+
+## Find jobs
+1. Add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` to `.env`.
+2. Edit the searches in `src/job_assistant/config.py`.
+3. Run:
+```powershell
+.venv\Scripts\python -m job_assistant.find_jobs
+```
